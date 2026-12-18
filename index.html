@@ -63,7 +63,20 @@ h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font
 #combo{position:fixed;left:50%;top:92px;transform:translateX(-50%);font-family:Bangers;font-size:44px;color:var(--sun);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;pointer-events:none;z-index:30;opacity:0;white-space:nowrap}
 .shake{animation:shk .35s}
 @keyframes shk{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}}
-@media (prefers-reduced-motion:reduce){.sway,.breath{animation:none}.shake{animation:none}}
+.mouth-dead{display:none}
+.slot.dead{pointer-events:none}
+.slot.dead .sway{animation:none;transform:rotate(-5deg)}
+.slot.dead .inner{filter:grayscale(1) brightness(.92)}
+.slot.dead .eyes-ok,.slot.dead .mouth,.slot.dead .mouth-o{display:none !important}
+.slot.dead .eyes-ko,.slot.dead .mouth-dead{display:inline !important}
+.slot.dead .wig{transform:rotate(-14deg) translate(-6px,4px) !important}
+.slot.dead .name{background:#d9d6de;border-color:#6b6573;color:#4a4553}
+.halo{position:absolute;left:50%;top:-14px;width:46%;height:14%;transform:translateX(-50%);border:5px solid var(--sun);border-radius:50%;box-shadow:0 0 12px #ffc93c;z-index:7;pointer-events:none;animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{transform:translateX(-50%) translateY(-6px)}}
+.ghost{position:absolute;right:-4%;top:6%;font-size:34px;z-index:7;pointer-events:none;opacity:.85;animation:ghost 3.2s ease-in-out infinite}
+@keyframes ghost{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.rip{position:absolute;left:-2%;bottom:14%;z-index:7;pointer-events:none;background:#bdb9c4;border:2.5px solid var(--ink);border-radius:14px 14px 4px 4px;padding:3px 7px 2px;font:400 15px Bangers,Impact;letter-spacing:1px;color:var(--ink);transform:rotate(-8deg);box-shadow:0 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.halo,.ghost{animation:none}.sway,.breath{animation:none}.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -97,7 +110,7 @@ const CHARS=[
   mouth:`<path d="M80 150q20 12 40 0" fill="none" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/>`,
   acc:`<g transform="translate(150 170) rotate(-12)"><rect width="30" height="34" rx="5" fill="#fff" stroke="#2b2234" stroke-width="3"/><path d="M30 8q14 2 0 18" fill="none" stroke="#2b2234" stroke-width="3"/><path d="M6 -4q4-8 0-14M16 -4q4-8 0-14" stroke="#2b2234" stroke-width="2.5" fill="none"/></g>
   <text x="150" y="28" font-family="Bangers" font-size="20" fill="#2b2234">Zzz</text>`},
- {id:'comere',name:'Standardiste n°2 · Commère',skin:'#ffe08a',hair:'#1f9c93',shirt:'#f26b5b',
+ {id:'comere',dead:true,name:'Standardiste n°2 · Commère †',skin:'#ffe08a',hair:'#1f9c93',shirt:'#f26b5b',
   lines:['T’as vu ce qu’elle a dit ?','Je dis ça, je dis rien…','Chut, elle arrive !','Je te raconte pas !','Je vous passe… personne.'],
   dizzy:['Je le dirai à tout le monde !','Oh la la…'],
   svg:`<g class="wig" style="transform-origin:100px 70px;transform:rotate(-7deg)">${WIGS[0]}</g>`,
@@ -117,7 +130,7 @@ function faceSvg(c){return `<svg viewBox="0 0 200 230"><path d="M60 200h80l26 30
 <ellipse cx="100" cy="110" rx="68" ry="78" fill="${c.skin}" stroke="#2b2234" stroke-width="4"/>
 <g stroke="#2b2234" stroke-width="3">${c.svg}</g>${c.eyes}${KO}
 <circle cx="62" cy="130" r="9" fill="#ff8fa3" opacity=".45"/><circle cx="138" cy="130" r="9" fill="#ff8fa3" opacity=".45"/>
-<g class="mouth">${c.mouth}</g><ellipse class="mouth-o" cx="100" cy="152" rx="13" ry="15" fill="#7a1f2b" stroke="#2b2234" stroke-width="4"/>${c.acc}</svg>`;}
+<g class="mouth">${c.mouth}</g><ellipse class="mouth-o" cx="100" cy="152" rx="13" ry="15" fill="#7a1f2b" stroke="#2b2234" stroke-width="4"/><g class="mouth-dead"><path d="M90 152q10 22 20 0z" fill="#ff8fa3" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 152h48" stroke="#2b2234" stroke-width="4.5" stroke-linecap="round"/></g>${c.acc}</svg>`;}
 
 const TOOLS=[
  {id:'fist',e:'👊',n:'Poing',mode:'melee',pop:['POW!','BAM!','PAF!'],mark:['bruise','bump'],dmg:1.8,snd:'thud'},
@@ -148,7 +161,9 @@ addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=6)pick(TOOLS[n-1])});
 CHARS.forEach(c=>{
  const s=document.createElement('div');s.className='slot';s.dataset.id=c.id;
  s.innerHTML=`<div class="sway"><div class="inner">${faceSvg(c)}</div></div><div class="name">${c.name}</div>`;
- s.addEventListener('pointerdown',e=>{e.preventDefault();hit(c,s,e.clientX,e.clientY)});
+ if(c.dead){s.classList.add('dead');s.setAttribute('aria-label',c.name+' : hors service');
+  s.insertAdjacentHTML('beforeend','<div class="halo"></div><div class="ghost">👻</div><div class="rip">R.I.P.</div>')}
+ else s.addEventListener('pointerdown',e=>{e.preventDefault();hit(c,s,e.clientX,e.clientY)});
  stage.appendChild(s);
 });
 function layout(){
@@ -236,7 +251,7 @@ let comboT;
 function showCombo(n){const e=$('#combo');e.textContent=n>=10?`COMBO x${n} !!!`:`COMBO x${n} !`;e.style.opacity=1;
  e.animate([{transform:'translateX(-50%) scale(.6)'},{transform:'translateX(-50%) scale(1.15)'},{transform:'translateX(-50%) scale(1)'}],{duration:220});
  clearTimeout(comboT);comboT=setTimeout(()=>e.style.opacity=0,900)}
-setInterval(()=>{if($('#zen').classList.contains('show'))return;const sl=[...document.querySelectorAll('.slot')];sl.forEach(s=>s.classList.remove('bonus'));
+setInterval(()=>{if($('#zen').classList.contains('show'))return;const sl=[...document.querySelectorAll('.slot:not(.dead)')];sl.forEach(s=>s.classList.remove('bonus'));
  const s=rnd(sl);s.classList.add('bonus');setTimeout(()=>s.classList.remove('bonus'),3200)},5500);
 function update(){
  $('#fill').style.width=stress+'%';
