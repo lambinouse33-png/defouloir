@@ -69,7 +69,6 @@ h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font
 .slot.dead .inner{filter:grayscale(1) brightness(.92)}
 .slot.dead .eyes-ok,.slot.dead .mouth,.slot.dead .mouth-o{display:none !important}
 .slot.dead .eyes-ko,.slot.dead .mouth-dead{display:inline !important}
-.slot.dead .wig{transform:rotate(-14deg) translate(-6px,4px) !important}
 .slot.dead .name{background:#d9d6de;border-color:#6b6573;color:#4a4553}
 .halo{position:absolute;left:50%;top:-14px;width:46%;height:14%;transform:translateX(-50%);border:5px solid var(--sun);border-radius:50%;box-shadow:0 0 12px #ffc93c;z-index:7;pointer-events:none;animation:halo 2.4s ease-in-out infinite}
 @keyframes halo{50%{transform:translateX(-50%) translateY(-6px)}}
@@ -94,53 +93,97 @@ h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font
 
 <script>
 const WIGS=[
- '<path d="M16 126C0 40 44 -4 100 0s100 40 84 126c-8-34-20-54-32-60-22 14-74 14-96 0-12 6-22 26-32 60z" fill="#ff7ab8"/><circle cx="30" cy="104" r="14" fill="#ff7ab8"/><circle cx="170" cy="104" r="14" fill="#ff7ab8"/><circle cx="52" cy="34" r="16" fill="#ff7ab8"/><circle cx="148" cy="34" r="16" fill="#ff7ab8"/><path d="M60 54q40-24 80 0" fill="none" stroke="#e0508f" stroke-width="3"/><path d="M150 20l16-10M152 30l20-4" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>',
- '<path d="M30 110C20 40 50 14 100 14s80 26 70 96c-6-30-14-44-26-50-30 12-62 12-88 0-10 6-20 20-26 50z" fill="#3b82f6"/><path d="M60 50q40-14 80 0" fill="none" stroke="#1d4ed8" stroke-width="4"/>',
- '<path d="M24 200C6 100 20 14 100 8s94 90 76 192l-22-8c8-60 4-112-8-128-30 14-70 14-92 0-12 16-16 68-8 128z" fill="#ffd54a"/><path d="M70 40q30-14 60 0" fill="none" stroke="#e0a800" stroke-width="4"/>',
- '<circle cx="40" cy="80" r="26" fill="#ff8a3d"/><circle cx="160" cy="80" r="26" fill="#ff8a3d"/><circle cx="64" cy="36" r="28" fill="#ff8a3d"/><circle cx="136" cy="36" r="28" fill="#ff8a3d"/><circle cx="100" cy="24" r="30" fill="#ff8a3d"/><path d="M50 62q50-24 100 0" fill="#ff8a3d"/>',
- '<path d="M20 130C4 40 46 0 100 2s96 38 80 128c-14-40-20-64-30-70-24 12-76 12-100 0-10 6-16 30-30 70z" fill="#9b6bff"/><path d="M40 20l-14-12M160 20l14-12" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/>'
+ '<path d="M16 126C0 40 44 -4 100 0s100 40 84 126c-8-34-20-54-32-60-22 14-74 14-96 0-12 6-22 26-32 60z" fill="#ff7ab8"/>',
+ '<path d="M30 110C20 40 50 14 100 14s80 26 70 96c-6-30-14-44-26-50-30 12-62 12-88 0-10 6-20 20-26 50z" fill="#3b82f6"/>',
+ '<path d="M24 200C6 100 20 14 100 8s94 90 76 192l-22-8c8-60 4-112-8-128-30 14-70 14-92 0-12 16-16 68-8 128z" fill="#ffd54a"/>',
+ '<circle cx="40" cy="80" r="26" fill="#ff8a3d"/><circle cx="160" cy="80" r="26" fill="#ff8a3d"/><circle cx="100" cy="24" r="30" fill="#ff8a3d"/>',
+ '<path d="M20 130C4 40 46 0 100 2s96 38 80 128c-14-40-20-64-30-70-24 12-76 12-100 0-10 6-16 30-30 70z" fill="#9b6bff"/>'
 ];
 let wigIdx=0;
+
 const CHARS=[
- {id:'pause',name:'Standardiste n°1 · Pause Café',skin:'#d9c4f0',hair:'#6b4a3a',shirt:'#4a7bd1',
+ /* 1. À gauche dans la vidéo : cheveux courts noirs bouclés, peau brune chaude, pull gris côtelé col roulé, puces dorées */
+ {id:'pause',name:'Standardiste n°1 · Pause Café',skin:'#a46b46',hair:'#1e1815',shirt:'#9fa3a6',
   lines:['Je prends juste un café…','Pause ? Déjà ?','Zzz… hein ?','C’est ma 5e pause, pas la 6e.','Ne quittez pas… je reviens !'],
   dizzy:['Je pose mes congés !','Aïe… café ?'],
-  svg:`<path d="M36 84C30 34 66 14 100 14s70 20 64 70c-6-24-20-36-38-40-26 10-52 6-66 14-10 6-16 18-24 26z" fill="#6b4a3a"/><path d="M92 14l6-12 8 12z" fill="#6b4a3a"/><path d="M54 56q22-24 52-26M120 34q22 4 32 24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>`,
-  eyes:`<g class="eyes-ok"><path d="M54 88q17-12 36-3M110 85q19-9 36 3" fill="none" stroke="#6b4a3a" stroke-width="7" stroke-linecap="round"/><ellipse cx="72" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="72" cy="108" r="4" fill="#2b2234"/><circle cx="128" cy="108" r="4" fill="#2b2234"/><circle cx="74" cy="106" r="1.8" fill="#fff"/><circle cx="130" cy="106" r="1.8" fill="#fff"/><path d="M58 100q14-8 28 0M114 100q14-8 28 0" fill="#d9c4f0" stroke="#2b2234" stroke-width="3"/></g>`,
-  mouth:`<path d="M80 150q20 12 40 0" fill="none" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/>`,
-  acc:`<g transform="translate(150 170) rotate(-12)"><rect width="30" height="34" rx="5" fill="#fff" stroke="#2b2234" stroke-width="3"/><path d="M30 8q14 2 0 18" fill="none" stroke="#2b2234" stroke-width="3"/><path d="M6 -4q4-8 0-14M16 -4q4-8 0-14" stroke="#2b2234" stroke-width="2.5" fill="none"/></g>
-  <text x="150" y="28" font-family="Bangers" font-size="20" fill="#2b2234">Zzz</text>`},
- {id:'comere',dead:true,name:'Standardiste n°2 · Commère †',skin:'#ffe08a',hair:'#1f9c93',shirt:'#f26b5b',
-  lines:['T’as vu ce qu’elle a dit ?','Je dis ça, je dis rien…','Chut, elle arrive !','Je te raconte pas !','Je vous passe… personne.'],
+  backHair:``,
+  svg:`<path d="M38 96C30 46 56 18 100 18s70 28 62 78c-6-26-20-38-42-42-14 4-26 4-40 0-22 4-36 16-42 42z" fill="#1e1815"/>
+  <path d="M46 42q8-18 26-22t38 0t26 22q-18-8-45-8t-45 8z" fill="#2d241f" opacity=".65"/>
+  <circle cx="32" cy="126" r="3.5" fill="#e8c26b" stroke="#2b2234" stroke-width="1.5"/>
+  <circle cx="168" cy="126" r="3.5" fill="#e8c26b" stroke="#2b2234" stroke-width="1.5"/>`,
+  eyes:`<g class="eyes-ok">
+    <path d="M56 90q14-12 28-2M116 88q14-10 28 2" fill="none" stroke="#1e1815" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="72" cy="106" rx="11" ry="8.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <ellipse cx="128" cy="106" rx="11" ry="8.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <circle cx="72" cy="107" r="4.8" fill="#1e1513"/><circle cx="128" cy="107" r="4.8" fill="#1e1513"/>
+    <circle cx="74" cy="105" r="1.7" fill="#fff"/><circle cx="130" cy="105" r="1.7" fill="#fff"/>
+  </g>`,
+  mouth:`<path d="M84 152q16-6 32 0" fill="none" stroke="#4d261c" stroke-width="4" stroke-linecap="round"/>`,
+  acc:`<path d="M72 192h56v16H72z" fill="#9fa3a6" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M84 192v16M96 192v16M108 192v16M120 192v16" stroke="#75797d" stroke-width="2"/>
+  <path d="M56 210v20M74 208v22M92 208v22M110 208v22M128 208v22M146 210v20" stroke="#75797d" stroke-width="2" opacity=".7"/>`},
+
+ /* 2. À droite dans la vidéo (celle qui pleure -> morte) : peau plus foncée, longs cheveux noirs raides raie au milieu, haut rouge brique, doudoune sans manches marine */
+ {id:'comere',dead:true,name:'Standardiste n°2 · Commère †',skin:'#814b2d',hair:'#191210',shirt:'#b32424',
+  lines:['T’as vu ce qu’elle a dit ?','Je dis ça, je dis rien…','Chut, elle arrive !'],
   dizzy:['Je le dirai à tout le monde !','Oh la la…'],
-  svg:`<g class="wig" style="transform-origin:100px 70px;transform:rotate(-7deg)">${WIGS[0]}</g>`,
-  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="79" cy="104" r="5" fill="#2b2234"/><circle cx="135" cy="104" r="5" fill="#2b2234"/><circle cx="81" cy="102" r="2" fill="#fff"/><circle cx="137" cy="102" r="2" fill="#fff"/><path d="M58 88l24-4M118 84l24 4" stroke="#2b2234" stroke-width="3.5" stroke-linecap="round"/></g>`,
-  mouth:`<path d="M84 150q16-6 30 4" fill="none" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/><ellipse cx="104" cy="152" rx="6" ry="4" fill="#e0503f" opacity=".0"/>`,
-  acc:`<g transform="translate(150 146)"><rect width="22" height="38" rx="5" fill="#2b2234"/><rect x="3" y="4" width="16" height="26" fill="#9ed0ff"/></g>`},
- {id:'charme',name:'Standardiste n°3 · Charmeuse',skin:'#bfe8b8',hair:'#3a3a48',shirt:'#e0508f',
+  backHair:`<path d="M22 104C16 32 56 6 100 6s84 26 78 98l6 112H16z" fill="#191210" stroke="#2b2234" stroke-width="4" stroke-linejoin="round"/>`,
+  svg:`<path d="M30 110C26 42 54 14 100 14s74 28 70 96c-12-44-30-66-68-70-4 2-6 4-8 2-34 4-54 26-64 68z" fill="#191210"/>
+  <path d="M98 14L100 44" stroke="#3c2a24" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M48 48q14-14 34-16M118 32q20 2 34 16" fill="none" stroke="#4a3832" stroke-width="3" opacity=".45" stroke-linecap="round"/>`,
+  eyes:`<g class="eyes-ok">
+    <path d="M56 88l28-9M116 79l28 9" fill="none" stroke="#191210" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="72" cy="105" rx="11" ry="9.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <ellipse cx="128" cy="105" rx="11" ry="9.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <circle cx="72" cy="106" r="4.8" fill="#191210"/><circle cx="128" cy="106" r="4.8" fill="#191210"/>
+  </g>`,
+  mouth:`<path d="M84 154q16-10 32 0" fill="none" stroke="#3b1d17" stroke-width="4" stroke-linecap="round"/>`,
+  acc:`<path d="M70 116q-5 20 0 32M130 116q5 20 0 32" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+  <path d="M52 200h28l-14 30H32zM148 200h-28l14 30h34z" fill="#1d293e" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M46 212h26M42 222h26M128 212h26M132 222h26" stroke="#111827" stroke-width="2.5"/>`},
+
+ /* 3. Au centre dans la vidéo : peau claire dorée, cheveux bouclés bruns foncés volumineux en demi-queue haute, créoles dorées, haut noir col V */
+ {id:'charme',name:'Standardiste n°3 · Charmeuse',skin:'#dda478',hair:'#1e1513',shirt:'#1a1a1d',
   lines:['Ne quittez pas, beau gosse~','Coucou beau gosse~','Tu viens à la machine à café ?','Il est nouveau, lui ?','Je suis juste aimable !','Oh, tu as changé de coupe ?','Standard, bonjour… charmante journée !'],
   dizzy:['Même KO, je suis irrésistible…','Aïe… tu me portes ?'],
-  svg:`<path d="M34 90C30 40 66 20 100 20s70 20 66 70c-6-24-20-34-44-38-26 8-52 6-66 14-8 6-14 14-22 24z" fill="#3a3a48"/><path d="M160 50q34 4 24 60q-8-34-30-42z" fill="#3a3a48"/><path d="M168 56q14-14 22 0" fill="none"/><path d="M56 56q26-22 56-22M170 70q10 14 8 30" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6" stroke-linecap="round"/>`,
-  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="11" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="74" cy="105" r="5" fill="#2b2234"/><circle cx="76" cy="103" r="2" fill="#fff"/><path d="M58 96l-8-6M62 90l-4-8M82 90l4-8" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/><path d="M116 106q12-14 24 0" fill="none" stroke="#2b2234" stroke-width="5" stroke-linecap="round"/><path d="M140 100l8-6" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/></g>`,
-  mouth:`<path d="M80 144q20 14 40 0q-20-6-40 0z" fill="#e8321f" stroke="#2b2234" stroke-width="4" stroke-linejoin="round"/>`,
-  acc:`<text x="150" y="40" font-size="26">💕</text><text x="14" y="60" font-size="20">💋</text>`}
+  backHair:`<circle cx="100" cy="16" r="24" fill="#1e1513" stroke="#2b2234" stroke-width="3.5"/>
+  <circle cx="38" cy="60" r="22" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>
+  <circle cx="162" cy="60" r="22" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>
+  <circle cx="28" cy="100" r="21" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>
+  <circle cx="172" cy="100" r="21" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>
+  <circle cx="30" cy="140" r="19" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>
+  <circle cx="170" cy="140" r="19" fill="#1e1513" stroke="#2b2234" stroke-width="3"/>`,
+  svg:`<path d="M36 90C30 40 60 16 100 16s70 24 64 74c-8-30-26-44-64-48-38 4-56 18-64 48z" fill="#1e1513"/>
+  <circle cx="62" cy="40" r="14" fill="#1e1513"/><circle cx="138" cy="40" r="14" fill="#1e1513"/>
+  <path d="M33 114a11 13 0 1 0 0 26M167 114a11 13 0 1 1 0 26" fill="none" stroke="#e5b84c" stroke-width="4.5"/>`,
+  eyes:`<g class="eyes-ok">
+    <path d="M56 88q16-12 30-2M114 86q14-10 30 2" fill="none" stroke="#1e1513" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="72" cy="105" rx="11" ry="9.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <ellipse cx="128" cy="105" rx="11" ry="9.5" fill="#fff" stroke="#2b2234" stroke-width="2.8"/>
+    <circle cx="74" cy="106" r="4.8" fill="#1e1513"/><circle cx="130" cy="106" r="4.8" fill="#1e1513"/>
+    <circle cx="76" cy="103" r="1.8" fill="#fff"/><circle cx="132" cy="103" r="1.8" fill="#fff"/>
+  </g>`,
+  mouth:`<path d="M84 148q16 10 32 0q-16-4-32 0z" fill="#c05d53" stroke="#2b2234" stroke-width="3.2" stroke-linejoin="round"/>`,
+  acc:`<path d="M78 200L100 226L122 200z" fill="#dda478" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/>`}
 ];
+
 const KO=`<g class="eyes-ko" stroke="#2b2234" stroke-width="5" stroke-linecap="round"><path d="M60 94l24 22M84 94l-24 22M116 94l24 22M140 94l-24 22"/></g>`;
+
 function faceSvg(c){const id=c.id,L='stroke="#2b2234" stroke-width="4"';
 return `<svg viewBox="0 0 200 230"><defs>
-<radialGradient id="sk-${id}" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#3a1f4a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f4a" stop-opacity=".3"/></radialGradient>
-<linearGradient id="sh-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+<radialGradient id="sk-${id}" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#3a1f4a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f4a" stop-opacity=".28"/></radialGradient>
+<linearGradient id="sh-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs>
 <ellipse cx="100" cy="227" rx="72" ry="5" fill="#000" opacity=".12"/>
+${c.backHair||''}
 <path d="M60 200h80l26 30H34z" fill="${c.shirt}" ${L} stroke-linejoin="round"/><path d="M60 200h80l26 30H34z" fill="url(#sh-${id})"/>
 <path d="M80 166v36q20 16 40 0v-36z" fill="${c.skin}" ${L} stroke-linejoin="round"/><path d="M80 178q20 18 40 0v-12H80z" fill="#3a1f4a" opacity=".16"/>
 <path d="M78 202q22 24 44 0" fill="none" ${L} stroke-linecap="round"/>
 <ellipse cx="33" cy="116" rx="11" ry="16" fill="${c.skin}" ${L}/><ellipse cx="167" cy="116" rx="11" ry="16" fill="${c.skin}" ${L}/>
-<path d="M31 108q-5 8 1 16M169 108q5 8-1 16" fill="none" stroke="#3a1f4a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
 <ellipse cx="100" cy="110" rx="68" ry="78" fill="${c.skin}" stroke="#2b2234" stroke-width="4.5"/>
 <ellipse cx="100" cy="110" rx="68" ry="78" fill="url(#sk-${id})"/>
 <g stroke="#2b2234" stroke-width="3">${c.svg}</g>${c.eyes}${KO}
 <path d="M100 116q-8 18-3 26q6 5 14-1" fill="none" stroke="#2b2234" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="62" cy="130" r="10" fill="#ff8fa3" opacity=".5"/><circle cx="138" cy="130" r="10" fill="#ff8fa3" opacity=".5"/>
+<circle cx="62" cy="130" r="10" fill="#ff8fa3" opacity=".32"/><circle cx="138" cy="130" r="10" fill="#ff8fa3" opacity=".32"/>
 <g class="mouth">${c.mouth}</g><ellipse class="mouth-o" cx="100" cy="152" rx="13" ry="15" fill="#7a1f2b" stroke="#2b2234" stroke-width="4"/><g class="mouth-dead"><path d="M90 152q10 22 20 0z" fill="#ff8fa3" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 152h48" stroke="#2b2234" stroke-width="4.5" stroke-linecap="round"/></g>${c.acc}</svg>`;}
 
 const TOOLS=[
@@ -238,9 +281,6 @@ function hit(c,slot,x,y){
   burst(x,y,6);
   if(combo>=3)showCombo(combo);
   hitsBy[c.id]=(hitsBy[c.id]||0)+1;
-  if(c.id==='comere'){const n=hitsBy[c.id];const w=slot.querySelector('.wig');
-   if(n%8===0){slot.classList.add('gone');pop(slot,'MA PERRUQUE !',x,y-70);setTimeout(()=>{wigIdx=(wigIdx+1)%WIGS.length;w.innerHTML=WIGS[wigIdx];slot.classList.remove('gone');pop(slot,'Nouvelle perruque !',x,y-70)},2600)}
-   else if(n%4===0){wigIdx=(wigIdx+1)%WIGS.length;w.innerHTML=WIGS[wigIdx];pop(slot,'Changement de look !',x,y-70)}}
   hits++;stress=Math.max(0,stress-t.dmg*mult*.45*(1+Math.random()*.4));update();
  };
  if(t.mode==='throw'){
@@ -259,7 +299,7 @@ function burst(x,y,n){
   p.animate([{transform:`translate(${x}px,${y}px) scale(.6)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-20}px) scale(1.2) rotate(${Math.random()*200}deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'ease-out'}).onfinish=()=>p.remove()}
 }
 let comboT;
-function showCombo(n){const e=$('#combo');e.textContent=n>=10?`COMBO x${n} !!!`:`COMBO x${n} !`;e.style.opacity=1;
+function showCombo(n){const e=$('#combo');e.textContent=n>=10?`COMBO x${n} !!!`:`COMBO x${n} !`;e.style.opacity:1;
  e.animate([{transform:'translateX(-50%) scale(.6)'},{transform:'translateX(-50%) scale(1.15)'},{transform:'translateX(-50%) scale(1)'}],{duration:220});
  clearTimeout(comboT);comboT=setTimeout(()=>e.style.opacity=0,900)}
 setInterval(()=>{if($('#zen').classList.contains('show'))return;const sl=[...document.querySelectorAll('.slot:not(.dead)')];sl.forEach(s=>s.classList.remove('bonus'));
