@@ -299,7 +299,7 @@ function burst(x,y,n){
   p.animate([{transform:`translate(${x}px,${y}px) scale(.6)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-20}px) scale(1.2) rotate(${Math.random()*200}deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'ease-out'}).onfinish=()=>p.remove()}
 }
 let comboT;
-function showCombo(n){const e=$('#combo');e.textContent=n>=10?`COMBO x${n} !!!`:`COMBO x${n} !`;e.style.opacity:1;
+function showCombo(n){const e=$('#combo');e.textContent=n>=10?`COMBO x${n} !!!`:`COMBO x${n} !`;e.style.opacity=1;
  e.animate([{transform:'translateX(-50%) scale(.6)'},{transform:'translateX(-50%) scale(1.15)'},{transform:'translateX(-50%) scale(1)'}],{duration:220});
  clearTimeout(comboT);comboT=setTimeout(()=>e.style.opacity=0,900)}
 setInterval(()=>{if($('#zen').classList.contains('show'))return;const sl=[...document.querySelectorAll('.slot:not(.dead)')];sl.forEach(s=>s.classList.remove('bonus'));
