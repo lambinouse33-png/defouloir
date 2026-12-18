@@ -124,7 +124,7 @@ const CHARS=[
   <path d="M56 210v20M74 208v22M92 208v22M110 208v22M128 208v22M146 210v20" stroke="#75797d" stroke-width="2" opacity=".7"/>`},
 
  /* 2. À droite dans la vidéo (celle qui pleure -> morte) : peau plus foncée, longs cheveux noirs raides raie au milieu, haut rouge brique, doudoune sans manches marine */
- {id:'comere',dead:true,name:'Standardiste n°2 · Commère †',skin:'#814b2d',hair:'#191210',shirt:'#b32424',
+ {id:'comere',dead:true,name:'Standardiste n°3 · Commère †',skin:'#814b2d',hair:'#191210',shirt:'#b32424',
   lines:['T’as vu ce qu’elle a dit ?','Je dis ça, je dis rien…','Chut, elle arrive !'],
   dizzy:['Je le dirai à tout le monde !','Oh la la…'],
   backHair:`<path d="M22 104C16 32 56 6 100 6s84 26 78 98l6 112H16z" fill="#191210" stroke="#2b2234" stroke-width="4" stroke-linejoin="round"/>`,
@@ -143,7 +143,7 @@ const CHARS=[
   <path d="M46 212h26M42 222h26M128 212h26M132 222h26" stroke="#111827" stroke-width="2.5"/>`},
 
  /* 3. Au centre dans la vidéo : peau claire dorée, cheveux bouclés bruns foncés volumineux en demi-queue haute, créoles dorées, haut noir col V */
- {id:'charme',name:'Standardiste n°3 · Charmeuse',skin:'#dda478',hair:'#1e1513',shirt:'#1a1a1d',
+ {id:'charme',name:'Standardiste n°2 · Charmeuse',skin:'#dda478',hair:'#1e1513',shirt:'#1a1a1d',
   lines:['Ne quittez pas, beau gosse~','Coucou beau gosse~','Tu viens à la machine à café ?','Il est nouveau, lui ?','Je suis juste aimable !','Oh, tu as changé de coupe ?','Standard, bonjour… charmante journée !'],
   dizzy:['Même KO, je suis irrésistible…','Aïe… tu me portes ?'],
   backHair:`<circle cx="100" cy="16" r="24" fill="#1e1513" stroke="#2b2234" stroke-width="3.5"/>
@@ -186,7 +186,7 @@ ${c.backHair||''}
 <circle cx="62" cy="130" r="10" fill="#ff8fa3" opacity=".32"/><circle cx="138" cy="130" r="10" fill="#ff8fa3" opacity=".32"/>
 <g class="mouth">${c.mouth}</g><ellipse class="mouth-o" cx="100" cy="152" rx="13" ry="15" fill="#7a1f2b" stroke="#2b2234" stroke-width="4"/><g class="mouth-dead"><path d="M90 152q10 22 20 0z" fill="#ff8fa3" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 152h48" stroke="#2b2234" stroke-width="4.5" stroke-linecap="round"/></g>${c.acc}</svg>`;}
 
-const TOOLS=[
+CHARS.sort((a,b)=>['pause','charme','comere'].indexOf(a.id)-['pause','charme','comere'].indexOf(b.id));const CROP={pause:[0,430,340,391],charme:[320,400,380,437],comere:[684,450,340,391]};function faceSvg(c){const [x,y,w,h]=CROP[c.id];return `<div class="photo" style="background-image:url(equipe.jpg);background-size:${1024/w*100}% auto;background-position:${x/(1024-w)*100}% ${y/(1508-h)*100}%"></div><div class="stars">💫</div>`}document.head.insertAdjacentHTML('beforeend','<style>.photo{width:100%;height:100%;border-radius:22px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background-repeat:no-repeat}.stars{display:none;position:absolute;top:-8%;left:50%;transform:translateX(-50%);font-size:30px;pointer-events:none}.hurt .stars,.dizzy .stars{display:inline}.hurt .photo,.dizzy .photo{filter:brightness(1.1) saturate(1.3)}</style>');const TOOLS=[
  {id:'fist',e:'👊',n:'Poing',mode:'melee',pop:['POW!','BAM!','PAF!'],mark:['bruise','bump'],dmg:1.8,snd:'thud'},
  {id:'slap',e:'✋',n:'Gifle',mode:'melee',pop:['CLAC!','SLAP!'],mark:['hand'],dmg:1.4,snd:'slap'},
  {id:'pie',e:'🥧',n:'Tarte',mode:'throw',pop:['SPLATCH!','FLOUF!'],mark:['cream'],dmg:2.2,snd:'splat'},
