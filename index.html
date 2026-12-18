@@ -105,8 +105,8 @@ const CHARS=[
  {id:'pause',name:'Standardiste n°1 · Pause Café',skin:'#d9c4f0',hair:'#6b4a3a',shirt:'#4a7bd1',
   lines:['Je prends juste un café…','Pause ? Déjà ?','Zzz… hein ?','C’est ma 5e pause, pas la 6e.','Ne quittez pas… je reviens !'],
   dizzy:['Je pose mes congés !','Aïe… café ?'],
-  svg:`<path d="M36 84C30 34 66 14 100 14s70 20 64 70c-6-24-20-36-38-40-26 10-52 6-66 14-10 6-16 18-24 26z" fill="#6b4a3a"/><path d="M92 14l6-12 8 12z" fill="#6b4a3a"/>`,
-  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="72" cy="108" r="4" fill="#2b2234"/><circle cx="128" cy="108" r="4" fill="#2b2234"/><path d="M58 100q14-8 28 0M114 100q14-8 28 0" fill="#d9c4f0" stroke="#2b2234" stroke-width="3"/></g>`,
+  svg:`<path d="M36 84C30 34 66 14 100 14s70 20 64 70c-6-24-20-36-38-40-26 10-52 6-66 14-10 6-16 18-24 26z" fill="#6b4a3a"/><path d="M92 14l6-12 8 12z" fill="#6b4a3a"/><path d="M54 56q22-24 52-26M120 34q22 4 32 24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>`,
+  eyes:`<g class="eyes-ok"><path d="M54 88q17-12 36-3M110 85q19-9 36 3" fill="none" stroke="#6b4a3a" stroke-width="7" stroke-linecap="round"/><ellipse cx="72" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="11" ry="9" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="72" cy="108" r="4" fill="#2b2234"/><circle cx="128" cy="108" r="4" fill="#2b2234"/><circle cx="74" cy="106" r="1.8" fill="#fff"/><circle cx="130" cy="106" r="1.8" fill="#fff"/><path d="M58 100q14-8 28 0M114 100q14-8 28 0" fill="#d9c4f0" stroke="#2b2234" stroke-width="3"/></g>`,
   mouth:`<path d="M80 150q20 12 40 0" fill="none" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/>`,
   acc:`<g transform="translate(150 170) rotate(-12)"><rect width="30" height="34" rx="5" fill="#fff" stroke="#2b2234" stroke-width="3"/><path d="M30 8q14 2 0 18" fill="none" stroke="#2b2234" stroke-width="3"/><path d="M6 -4q4-8 0-14M16 -4q4-8 0-14" stroke="#2b2234" stroke-width="2.5" fill="none"/></g>
   <text x="150" y="28" font-family="Bangers" font-size="20" fill="#2b2234">Zzz</text>`},
@@ -114,22 +114,33 @@ const CHARS=[
   lines:['T’as vu ce qu’elle a dit ?','Je dis ça, je dis rien…','Chut, elle arrive !','Je te raconte pas !','Je vous passe… personne.'],
   dizzy:['Je le dirai à tout le monde !','Oh la la…'],
   svg:`<g class="wig" style="transform-origin:100px 70px;transform:rotate(-7deg)">${WIGS[0]}</g>`,
-  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="79" cy="104" r="5" fill="#2b2234"/><circle cx="135" cy="104" r="5" fill="#2b2234"/><path d="M58 88l24-4M118 84l24 4" stroke="#2b2234" stroke-width="3.5" stroke-linecap="round"/></g>`,
+  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><ellipse cx="128" cy="104" rx="12" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="79" cy="104" r="5" fill="#2b2234"/><circle cx="135" cy="104" r="5" fill="#2b2234"/><circle cx="81" cy="102" r="2" fill="#fff"/><circle cx="137" cy="102" r="2" fill="#fff"/><path d="M58 88l24-4M118 84l24 4" stroke="#2b2234" stroke-width="3.5" stroke-linecap="round"/></g>`,
   mouth:`<path d="M84 150q16-6 30 4" fill="none" stroke="#2b2234" stroke-width="4" stroke-linecap="round"/><ellipse cx="104" cy="152" rx="6" ry="4" fill="#e0503f" opacity=".0"/>`,
   acc:`<g transform="translate(150 146)"><rect width="22" height="38" rx="5" fill="#2b2234"/><rect x="3" y="4" width="16" height="26" fill="#9ed0ff"/></g>`},
  {id:'charme',name:'Standardiste n°3 · Charmeuse',skin:'#bfe8b8',hair:'#3a3a48',shirt:'#e0508f',
   lines:['Ne quittez pas, beau gosse~','Coucou beau gosse~','Tu viens à la machine à café ?','Il est nouveau, lui ?','Je suis juste aimable !','Oh, tu as changé de coupe ?','Standard, bonjour… charmante journée !'],
   dizzy:['Même KO, je suis irrésistible…','Aïe… tu me portes ?'],
-  svg:`<path d="M34 90C30 40 66 20 100 20s70 20 66 70c-6-24-20-34-44-38-26 8-52 6-66 14-8 6-14 14-22 24z" fill="#3a3a48"/><path d="M160 50q34 4 24 60q-8-34-30-42z" fill="#3a3a48"/><path d="M168 56q14-14 22 0" fill="none"/>`,
-  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="11" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="74" cy="105" r="5" fill="#2b2234"/><path d="M58 96l-8-6M62 90l-4-8M82 90l4-8" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/><path d="M116 106q12-14 24 0" fill="none" stroke="#2b2234" stroke-width="5" stroke-linecap="round"/><path d="M140 100l8-6" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/></g>`,
+  svg:`<path d="M34 90C30 40 66 20 100 20s70 20 66 70c-6-24-20-34-44-38-26 8-52 6-66 14-8 6-14 14-22 24z" fill="#3a3a48"/><path d="M160 50q34 4 24 60q-8-34-30-42z" fill="#3a3a48"/><path d="M168 56q14-14 22 0" fill="none"/><path d="M56 56q26-22 56-22M170 70q10 14 8 30" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6" stroke-linecap="round"/>`,
+  eyes:`<g class="eyes-ok"><ellipse cx="72" cy="104" rx="11" ry="12" fill="#fff" stroke="#2b2234" stroke-width="3"/><circle cx="74" cy="105" r="5" fill="#2b2234"/><circle cx="76" cy="103" r="2" fill="#fff"/><path d="M58 96l-8-6M62 90l-4-8M82 90l4-8" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/><path d="M116 106q12-14 24 0" fill="none" stroke="#2b2234" stroke-width="5" stroke-linecap="round"/><path d="M140 100l8-6" stroke="#2b2234" stroke-width="3" stroke-linecap="round"/></g>`,
   mouth:`<path d="M80 144q20 14 40 0q-20-6-40 0z" fill="#e8321f" stroke="#2b2234" stroke-width="4" stroke-linejoin="round"/>`,
   acc:`<text x="150" y="40" font-size="26">💕</text><text x="14" y="60" font-size="20">💋</text>`}
 ];
 const KO=`<g class="eyes-ko" stroke="#2b2234" stroke-width="5" stroke-linecap="round"><path d="M60 94l24 22M84 94l-24 22M116 94l24 22M140 94l-24 22"/></g>`;
-function faceSvg(c){return `<svg viewBox="0 0 200 230"><path d="M60 200h80l26 30H34z" fill="${c.shirt}" stroke="#2b2234" stroke-width="4" stroke-linejoin="round"/>
-<ellipse cx="100" cy="110" rx="68" ry="78" fill="${c.skin}" stroke="#2b2234" stroke-width="4"/>
+function faceSvg(c){const id=c.id,L='stroke="#2b2234" stroke-width="4"';
+return `<svg viewBox="0 0 200 230"><defs>
+<radialGradient id="sk-${id}" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#3a1f4a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f4a" stop-opacity=".3"/></radialGradient>
+<linearGradient id="sh-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+<ellipse cx="100" cy="227" rx="72" ry="5" fill="#000" opacity=".12"/>
+<path d="M60 200h80l26 30H34z" fill="${c.shirt}" ${L} stroke-linejoin="round"/><path d="M60 200h80l26 30H34z" fill="url(#sh-${id})"/>
+<path d="M80 166v36q20 16 40 0v-36z" fill="${c.skin}" ${L} stroke-linejoin="round"/><path d="M80 178q20 18 40 0v-12H80z" fill="#3a1f4a" opacity=".16"/>
+<path d="M78 202q22 24 44 0" fill="none" ${L} stroke-linecap="round"/>
+<ellipse cx="33" cy="116" rx="11" ry="16" fill="${c.skin}" ${L}/><ellipse cx="167" cy="116" rx="11" ry="16" fill="${c.skin}" ${L}/>
+<path d="M31 108q-5 8 1 16M169 108q5 8-1 16" fill="none" stroke="#3a1f4a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="100" cy="110" rx="68" ry="78" fill="${c.skin}" stroke="#2b2234" stroke-width="4.5"/>
+<ellipse cx="100" cy="110" rx="68" ry="78" fill="url(#sk-${id})"/>
 <g stroke="#2b2234" stroke-width="3">${c.svg}</g>${c.eyes}${KO}
-<circle cx="62" cy="130" r="9" fill="#ff8fa3" opacity=".45"/><circle cx="138" cy="130" r="9" fill="#ff8fa3" opacity=".45"/>
+<path d="M100 116q-8 18-3 26q6 5 14-1" fill="none" stroke="#2b2234" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="130" r="10" fill="#ff8fa3" opacity=".5"/><circle cx="138" cy="130" r="10" fill="#ff8fa3" opacity=".5"/>
 <g class="mouth">${c.mouth}</g><ellipse class="mouth-o" cx="100" cy="152" rx="13" ry="15" fill="#7a1f2b" stroke="#2b2234" stroke-width="4"/><g class="mouth-dead"><path d="M90 152q10 22 20 0z" fill="#ff8fa3" stroke="#2b2234" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 152h48" stroke="#2b2234" stroke-width="4.5" stroke-linecap="round"/></g>${c.acc}</svg>`;}
 
 const TOOLS=[
